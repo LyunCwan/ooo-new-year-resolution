@@ -1,16 +1,18 @@
 """Out-of-office reply for New Year's Day: one sentence, auto-reply voice.
 
-The joke: a resolution for fewer meetings, and the sender has already
-broken it for her. Genuine OOO first, punch last.
+Push v2 after round 1 placed 148th of 918. The old line leaned on a
+fewer-meetings resolution; this one is tighter and fresher: new year,
+new me, and new me has already delegated the reader's email to the
+January version of herself. Genuine OOO first, punch last.
 """
 
 import os
 
 TEXT = (
-    "I'm out of office until January 2nd — my New Year's resolution was "
-    "fewer meetings, and frankly, you're off to a terrible start."
+    "I'm out of office until January 2nd — new year, new me, and new me "
+    "has already delegated this email to January me."
 )
-# gate: one sentence, one line; verified locally 127 chars
+# gate: one sentence, one line; verified locally under 200 chars
 
 
 def main() -> None:
