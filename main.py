@@ -1,22 +1,17 @@
-"""Out-of-office reply for New Year's Day: one sentence, auto-reply voice.
+"""The Funniest Out-of-Office Reply for New Year's Day: one line.
 
-Push v2 after round 1 placed 148th of 918. The old line leaned on a
-fewer-meetings resolution; this one is tighter and fresher: new year,
-new me, and new me has already delegated the reader's email to the
-January version of herself. Genuine OOO first, punch last.
+Push v3: v1 direct-address punch placed 148/918, v2 delegated-to-January-me fell to 677/1,103. Back to direct address, tighter: resolution to say no, reader's email is the first rep.
 """
 
 import os
 
-TEXT = (
-    "I'm out of office until January 2nd — new year, new me, and new me "
-    "has already delegated this email to January me."
-)
-# gate: one sentence, one line; verified locally under 200 chars
+TEXT = "I'm out of office until January 2nd — my resolution is to say no more often, so consider this email my first rep."
+# gate: one line, verified locally 113/200 chars
 
 
 def main() -> None:
-    assert "\n" not in TEXT and TEXT.endswith(".")
+    assert 1 <= len(TEXT) <= 200, len(TEXT)
+    assert "\n" not in TEXT
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
         fh.write(TEXT)
